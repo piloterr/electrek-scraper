@@ -15,8 +15,8 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Electrek Article API](#electrek-article-api) | `/v2/electrek/article` | 1 | Read one Electrek story |
-| [Electrek Search API](#electrek-search-api) | `/v2/electrek/search` | 1 | List Electrek stories from the front page, a section URL, or a keyword. |
+| [Electrek Article API](#electrek-article-api) | `/v2/electrek/article` | 100 | Read one Electrek story |
+| [Electrek Search API](#electrek-search-api) | `/v2/electrek/search` | 100 | List Electrek stories from the front page, a section URL, or a keyword. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Electrek story: headline, byline, timestamps, and paragraphs.
 
-`GET | POST https://api.piloterr.com/v2/electrek/article` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/electrek/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -151,7 +151,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List Electrek stories from the front page, a section URL, or a keyword.
 
-`GET | POST https://api.piloterr.com/v2/electrek/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/electrek/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -302,7 +302,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/electrek/article` **1**, `/v2/electrek/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/electrek/article` **100**, `/v2/electrek/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Electrek API return?
 
