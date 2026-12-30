@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/',
+    'query' => 'https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/electrek/article?' . $params);

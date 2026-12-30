@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/");
+    "query=" + Uri.EscapeDataString("https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/electrek/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

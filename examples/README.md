@@ -1,9 +1,9 @@
 # Electrek Scraper API – code examples
 
-Examples for every Electrek endpoint of the [Piloterr API](https://www.piloterr.com). Python and TypeScript examples are in the [main README](../README.md).
+Examples for every Electrek endpoint of the [Piloterr API](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=electrek-scraper). Python and TypeScript examples are in the [main README](../README.md).
 
 ```bash
-export PILOTERR_API_KEY="your-api-key"   # get one at https://app.piloterr.com
+export PILOTERR_API_KEY="your-api-key"   # get one at https://app.piloterr.com/register
 ```
 
 | Language | File | Run |

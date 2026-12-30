@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Electrek Scraper API by Piloterr – scrape Electrek data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=electrek-scraper"><img src="images/banner.png" alt="Electrek Scraper API by Piloterr – scrape Electrek data as JSON" width="100%"></a>
 </p>
 
 # Electrek Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=electrek-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Electrek Scraper API** lets you extract public data from Electrek as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Electrek Article API** — Read one Electrek story: headline, byline, timestamps, and paragraphs.
-- **Electrek Search API** — List Electrek stories from the front page, a section URL, or a keyword.
+- **Electrek Article API** — Get the headline, authors, dates, section and body text of an Electrek article from its URL, to follow electric vehicle and clean energy news.
+- **Electrek Search API** — Search Electrek by keyword or list its front page, and get story titles and URLs, to track electric vehicle and clean energy news.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Electrek Article API](#electrek-article-api) | `/v2/electrek/article` | 100 | Read one Electrek story |
-| [Electrek Search API](#electrek-search-api) | `/v2/electrek/search` | 100 | List Electrek stories from the front page, a section URL, or a keyword. |
+| [Electrek Article API](#electrek-article-api) | `/v2/electrek/article` | 100 | Get the headline, authors, dates, section and body text of an Electrek article from its URL, to follow electric vehicle and clean energy news. |
+| [Electrek Search API](#electrek-search-api) | `/v2/electrek/search` | 100 | Search Electrek by keyword or list its front page, and get story titles and URLs, to track electric vehicle and clean energy news. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=electrek-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Electrek Article API
 
-Read one Electrek story: headline, byline, timestamps, and paragraphs.
+Get the headline, authors, dates, section and body text of an Electrek article from its URL, to follow electric vehicle and clean energy news.
 
 `GET | POST https://api.piloterr.com/v2/electrek/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Electrek story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Electrek article URL from search. |
+| `query` | string | ✅ | Full URL of a story on electrek.co, such as a url value returned by Electrek Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/electrek/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/",
+        "query": "https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/",
     },
     timeout=120,
 )
@@ -87,11 +87,12 @@ type ElectrekArticle = {
   authors?: string[];
   section?: string;
   paragraphs?: string[];
+  updated_at?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/",
+  "query": "https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/electrek/article?${params}`, {
@@ -112,7 +113,7 @@ POST https://api.piloterr.com/v2/electrek/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/"}
+{"query": "https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/"}
 ```
 </details>
 
@@ -122,17 +123,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/",
-  "title": "Tesla’s ‘partial’ China approval: $9,600 for hands-on, older FSD v14",
+  "url": "https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/",
+  "title": "BYD is bringing 1,500 kW flash charging to China’s coldest highways",
   "authors": [
     "example"
   ],
   "section": "News",
   "paragraphs": [
-    "Tesla started pushing its “Full Self-Driving” software to owners in China today, selling it as “Tesla Assisted Driving” for ¥64,000 ($9,6…",
-    "A China-based Tesla representative told Bloomberg the company has “partial approval” for the features. Nobody has said which part is miss…"
+    "BYD will open its 3,000th highway flash-charging station along one of China’s most punishing cold-weather highways, marking another major…",
+    "The charging network milestone comes as BYD pushes its megawatt-class charging technology into China’s frigid, high-altitude northeastern…"
   ],
-  "published_at": "2026-12-04T15:04:42+00:00"
+  "updated_at": "2026-12-27T16:36:42+00:00",
+  "published_at": "2026-12-27T16:36:40+00:00"
 }
 ```
 
@@ -140,16 +142,17 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `paragraphs` | string[] |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names of the credited authors. |
+| `section` | string | Section of the site, such as News. |
+| `paragraphs` | string[] | Body text in reading order, one string per paragraph. |
+| `updated_at` | string | Date and time of the last update, ISO 8601, when published. |
+| `published_at` | string | Publication date and time, ISO 8601 with offset. |
 
 ## Electrek Search API
 
-List Electrek stories from the front page, a section URL, or a keyword.
+Search Electrek by keyword or list its front page, and get story titles and URLs, to track electric vehicle and clean energy news.
 
 `GET | POST https://api.piloterr.com/v2/electrek/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -157,8 +160,8 @@ List Electrek stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Electrek URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A keyword to search on Electrek, or a page URL on electrek.co. Empty returns the front page. |
+| `page` | number | — | Page number starting at 1, used for the front page and page URLs, with 20 results per page. |
 
 ### Python example
 
@@ -171,7 +174,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/electrek/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://electrek.co",
+        "query": "BYD",
     },
     timeout=120,
 )
@@ -199,7 +202,7 @@ type ElectrekSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://electrek.co",
+  "query": "BYD",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/electrek/search?${params}`, {
@@ -220,7 +223,7 @@ POST https://api.piloterr.com/v2/electrek/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://electrek.co"}
+{"query": "BYD"}
 ```
 </details>
 
@@ -232,8 +235,12 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/",
-      "title": "Tesla’s ‘partial’ China approval: $9,600 for hands-on, older FSD v14"
+      "url": "https://electrek.co/2026/12/27/new-electric-bmw-m3-proves-to-be-quicker-than-bmw-m4-gt4-video/",
+      "title": "New electric BMW M3 proves to be quicker than BMW M4 GT4 [video]"
+    },
+    {
+      "url": "https://electrek.co/2026/12/27/the-future-can-coexist-with-farming-utah-rancher-leases-1100-acres-and-cashes-in/",
+      "title": "The future CAN coexist with farming: Utah rancher leases 1,100 acres and cashes in"
     }
   ],
   "pagination": {
@@ -241,7 +248,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 20,
     "total_pages": 2,
-    "total_results": 27
+    "total_results": 25
   }
 }
 ```
@@ -250,10 +257,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories found: url, title and, when the card has an image, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (results in this response), total_results, total_pages and next. Totals are null for a keyword search. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -287,7 +294,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Electrek plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Electrek plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=electrek-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -303,11 +310,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/electrek/article` **100**, `/v2/electrek/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/electrek/article` **100**, `/v2/electrek/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=electrek-scraper) for plans.
 
 ### What data does the Electrek API return?
 
-Each endpoint returns structured JSON: **Electrek Article** — `url`, `title`, `authors`, `section`, `paragraphs`, `published_at`; **Electrek Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
+Each endpoint returns structured JSON: **Electrek Article** — `url`, `title`, `authors`, `section`, `paragraphs`, `updated_at`; **Electrek Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Electrek results?
 
@@ -346,20 +353,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=electrek-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=electrek-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=electrek-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=electrek-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Electrek is a trademark of its respective owner. This repository is not affiliated with or endorsed by Electrek. Examples are released under the MIT license.</sub>

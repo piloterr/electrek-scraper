@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/electrek/article")
-uri.query = URI.encode_www_form('query' => 'https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/')
+uri.query = URI.encode_www_form('query' => 'https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

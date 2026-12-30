@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/")
+	params.Set("query", "https://electrek.co/2026/12/27/byd-is-bringing-1500-kw-flash-charging-to-chinas-coldest-highways/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/electrek/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
